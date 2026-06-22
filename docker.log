@@ -1,0 +1,542 @@
+ Image ayonton-system-developers-backend Building 
+ Image ayonton-system-developers-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.13kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 560B 0.0s done
+#2 DONE 0.1s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 451B done
+#3 DONE 0.1s
+
+#4 [frontend internal] load metadata for docker.io/library/node:18-alpine
+#4 DONE 2.2s
+
+#5 [backend internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [frontend internal] load .dockerignore
+#6 transferring context: 69B done
+#6 DONE 0.1s
+
+#7 [backend internal] load build context
+#7 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 DONE 0.0s
+
+#9 [backend 1/8] FROM docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e
+#9 resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e 0.1s done
+#9 resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e 0.1s done
+#9 DONE 0.1s
+
+#8 [frontend internal] load build context
+#8 transferring context: 6.06kB 0.0s done
+#8 DONE 0.1s
+
+#10 [frontend 6/7] COPY . .
+#10 CACHED
+
+#11 [frontend 2/7] RUN apk add --no-cache wget
+#11 CACHED
+
+#12 [frontend 4/7] COPY package*.json ./
+#12 CACHED
+
+#13 [frontend 3/7] WORKDIR /app
+#13 CACHED
+
+#14 [frontend 5/7] RUN npm ci
+#14 CACHED
+
+#15 [frontend 7/7] RUN chmod -R 755 node_modules/.bin
+#15 CACHED
+
+#7 [backend internal] load build context
+#7 ...
+
+#16 [frontend] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:16a75c6c89c231dc9250892eee8f9d4d39692bb2567271fc216455b528078d26 done
+#16 exporting config sha256:058213eb644e54574c3fc3ae1fea313e17cedc5c58dcc8096b4536246957b41a done
+#16 exporting attestation manifest sha256:beadecc7e8b33158bb8fe2ea8bf1d49ec53d9355a02ceb95a32f70746e5f3587 0.1s done
+#16 exporting manifest list sha256:3491dd4d3c67c902cb8d7e468c5e1ec13b5bd5f8e6910c22be1a93172cae66d4 0.1s done
+#16 naming to docker.io/library/ayonton-system-developers-frontend:latest done
+#16 unpacking to docker.io/library/ayonton-system-developers-frontend:latest 0.1s done
+#16 DONE 0.5s
+
+#7 [backend internal] load build context
+#7 ...
+
+#17 [frontend] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 transferring context: 1.23MB 2.3s done
+#7 DONE 2.5s
+
+#18 [backend 6/8] COPY . .
+#18 CACHED
+
+#19 [backend 2/8] WORKDIR /app
+#19 CACHED
+
+#20 [backend 3/8] COPY package*.json ./
+#20 CACHED
+
+#21 [backend 4/8] COPY tsconfig.json ./
+#21 CACHED
+
+#22 [backend 5/8] RUN npm ci
+#22 CACHED
+
+#23 [backend 7/8] RUN npm run build
+#23 CACHED
+
+#24 [backend 8/8] RUN npm prune --production
+#24 CACHED
+
+#25 [backend] exporting to image
+#25 exporting layers 0.0s done
+#25 exporting manifest sha256:c74defc5232b4a2c77492d1b1f03e18339f6faf0cafea9adcdf6df1a1c8113f8 done
+#25 exporting config sha256:6eab228266a7429333ce1ca1af611f69540877a6deac4067abdbe292b8570a6c done
+#25 exporting attestation manifest sha256:8e98ed59ef00cb6816873476c19e86ddb6945b5698249b2f54c6caf29d6e80ea
+#25 exporting attestation manifest sha256:8e98ed59ef00cb6816873476c19e86ddb6945b5698249b2f54c6caf29d6e80ea 0.1s done
+#25 exporting manifest list sha256:a9205f6252a470304ff1632e4103d50e6be025d6e8d604710babdc8eebb38ae5 0.0s done
+#25 naming to docker.io/library/ayonton-system-developers-backend:latest
+#25 naming to docker.io/library/ayonton-system-developers-backend:latest done
+#25 unpacking to docker.io/library/ayonton-system-developers-backend:latest 0.0s done
+#25 DONE 0.5s
+
+#26 [backend] resolving provenance for metadata file
+#26 DONE 0.1s
+ Image ayonton-system-developers-frontend Built 
+ Image ayonton-system-developers-backend Built 
+ Container ayonton-redis Running 
+ Container ayonton-mongodb Running 
+ Container ayonton-backend Recreate 
+ Container ayonton-backend Recreated 
+ Container ayonton-frontend Recreate 
+ Container ayonton-frontend Recreated 
+Attaching to ayonton-backend, ayonton-frontend, ayonton-mongodb, ayonton-redis
+ Container ayonton-mongodb Waiting 
+ Container ayonton-redis Waiting 
+ Container ayonton-mongodb Healthy 
+ Container ayonton-redis Healthy 
+ Container ayonton-backend Starting 
+ Container ayonton-backend Started 
+ Container ayonton-backend Waiting 
+ayonton-backend  | 
+ayonton-backend  | > ayonton-backend@1.0.0 start
+ayonton-backend  | > node dist/server.js
+ayonton-backend  | 
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.644+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45824","uuid":"7a6cbee3-29ed-4e20-ac5d-f7837563eef4","connectionId":316,"connectionCount":1}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.672+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn316","msg":"client metadata","attr":{"remote":"172.18.0.4:45824","client":"conn316","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-backend  | [32minfo[39m: ✅ MongoDB connected successfully {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:10"}
+ayonton-backend  | [32minfo[39m: 🚀 Server running on port 5000 {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:10"}
+ayonton-backend  | [32minfo[39m: 📊 Environment: development {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:10"}
+ayonton-backend  | [32minfo[39m: 🌐 Client URL: http://localhost:3000 {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:10"}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.725+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45828","uuid":"0b1041e8-2bc4-4a14-b8a5-3dd62d1f8865","connectionId":317,"connectionCount":2}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.727+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45840","uuid":"4302a80c-3b36-4c63-8f27-a59713fc9371","connectionId":318,"connectionCount":3}}
+ayonton-backend  | ✅ Redis connected successfully
+ayonton-backend  | [32minfo[39m: ✅ Cache system initialized {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:10"}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.737+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn317","msg":"client metadata","attr":{"remote":"172.18.0.4:45828","client":"conn317","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.738+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn318","msg":"client metadata","attr":{"remote":"172.18.0.4:45840","client":"conn318","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.762+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45842","uuid":"659e51ec-f5a6-4197-857a-f96626cdf8ef","connectionId":319,"connectionCount":4}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.762+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45848","uuid":"188e7c9d-f7ac-4f79-b50b-c4f5f538b91a","connectionId":320,"connectionCount":5}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.765+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn319","msg":"client metadata","attr":{"remote":"172.18.0.4:45842","client":"conn319","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb  | {"t":{"$date":"2026-01-17T08:00:10.766+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn320","msg":"client metadata","attr":{"remote":"172.18.0.4:45848","client":"conn320","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-backend  | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:00:11","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend  | [INFO] HTTP Request: {
+ayonton-backend  |   method: 'GET',
+ayonton-backend  |   url: '/api/v1/health',
+ayonton-backend  |   ip: '::1',
+ayonton-backend  |   duration: '7ms',
+ayonton-backend  |   statusCode: 200
+ayonton-backend  | }
+ayonton-backend  | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 18.492 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:11"}
+ayonton-backend  | [32minfo[39m: API Request Completed {"duration":"30ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:00:11","url":"/api/v1/health"}
+ Container ayonton-backend Healthy 
+ Container ayonton-frontend Starting 
+ Container ayonton-frontend Started 
+[Kayonton-frontend exited with code 0 (restarting)
+[Kayonton-frontend exited with code 0 (restarting)
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.181+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:44146","uuid":"dccb22aa-ced0-4e4c-a70e-de4fb4ddfb0b","connectionId":321,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.193+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn321","msg":"client metadata","attr":{"remote":"127.0.0.1:44146","client":"conn321","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.372+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:44162","uuid":"1c4642c7-f241-4c4e-a55d-a706d4ba4fc2","connectionId":322,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.372+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:44176","uuid":"729cb0ae-62e0-4d51-a394-f1f3dcd605be","connectionId":323,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.380+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn322","msg":"client metadata","attr":{"remote":"127.0.0.1:44162","client":"conn322","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.386+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn323","msg":"client metadata","attr":{"remote":"127.0.0.1:44176","client":"conn323","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.396+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:44180","uuid":"1b6c823d-1ce9-43ea-906c-ee15721a8943","connectionId":324,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.408+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:44188","uuid":"7048050e-61d6-4760-9bb1-0780c57cc134","connectionId":325,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.409+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn324","msg":"client metadata","attr":{"remote":"127.0.0.1:44180","client":"conn324","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.419+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn325","msg":"client metadata","attr":{"remote":"127.0.0.1:44188","client":"conn325","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.496+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn324","msg":"Connection ended","attr":{"remote":"127.0.0.1:44180","uuid":"1b6c823d-1ce9-43ea-906c-ee15721a8943","connectionId":324,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.496+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn323","msg":"Connection ended","attr":{"remote":"127.0.0.1:44176","uuid":"729cb0ae-62e0-4d51-a394-f1f3dcd605be","connectionId":323,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.496+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn322","msg":"Connection ended","attr":{"remote":"127.0.0.1:44162","uuid":"1c4642c7-f241-4c4e-a55d-a706d4ba4fc2","connectionId":322,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.497+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn321","msg":"Connection ended","attr":{"remote":"127.0.0.1:44146","uuid":"dccb22aa-ced0-4e4c-a70e-de4fb4ddfb0b","connectionId":321,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:15.498+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn325","msg":"Connection ended","attr":{"remote":"127.0.0.1:44188","uuid":"7048050e-61d6-4760-9bb1-0780c57cc134","connectionId":325,"connectionCount":5}}
+[Kayonton-frontend exited with code 0 (restarting)
+[Kayonton-frontend exited with code 0 (restarting)
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:21.201+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"172.18.0.4:45454","uuid":"df21356a-992b-40ee-9a6f-208aa87cd988","connectionId":326,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:21.207+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn326","msg":"client metadata","attr":{"remote":"172.18.0.4:45454","client":"conn326","negotiatedCompressors":[],"doc":{"driver":{"name":"nodejs|Mongoose","version":"6.7.0|8.5.0"},"platform":"Node.js v18.20.8, LE","os":{"name":"linux","architecture":"x64","version":"6.6.87.2-microsoft-standard-WSL2","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+[Kayonton-frontend exited with code 0 (restarting)
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:00:41","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '3ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 8.101 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:00:41"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"11ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:00:41","url":"/api/v1/health"}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:45.891+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:35456","uuid":"bd1172e9-4f04-4eb1-afb8-5c9b75888386","connectionId":327,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:45.904+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn327","msg":"client metadata","attr":{"remote":"127.0.0.1:35456","client":"conn327","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.159+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:35464","uuid":"952ebc4e-5ed5-4908-b0f7-a4c18ff694ae","connectionId":328,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.162+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:35480","uuid":"4908ba60-07d0-4ef3-a968-5ab32d5376e0","connectionId":329,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.175+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn328","msg":"client metadata","attr":{"remote":"127.0.0.1:35464","client":"conn328","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.178+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn329","msg":"client metadata","attr":{"remote":"127.0.0.1:35480","client":"conn329","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.192+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:35484","uuid":"e7b57bab-5dc1-4ade-9eac-64aa3156b399","connectionId":330,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.298+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:35498","uuid":"3494a23a-1a91-4c5f-b06d-55d6717ebfae","connectionId":331,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.463+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn330","msg":"client metadata","attr":{"remote":"127.0.0.1:35484","client":"conn330","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.463+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn331","msg":"client metadata","attr":{"remote":"127.0.0.1:35498","client":"conn331","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.597+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn331","msg":"Connection ended","attr":{"remote":"127.0.0.1:35498","uuid":"3494a23a-1a91-4c5f-b06d-55d6717ebfae","connectionId":331,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.597+00:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn327","msg":"Interrupted operation as its client disconnected","attr":{"opId":24629}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.598+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn330","msg":"Connection ended","attr":{"remote":"127.0.0.1:35484","uuid":"e7b57bab-5dc1-4ade-9eac-64aa3156b399","connectionId":330,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.598+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn327","msg":"Connection ended","attr":{"remote":"127.0.0.1:35456","uuid":"bd1172e9-4f04-4eb1-afb8-5c9b75888386","connectionId":327,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.598+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn329","msg":"Connection ended","attr":{"remote":"127.0.0.1:35480","uuid":"4908ba60-07d0-4ef3-a968-5ab32d5376e0","connectionId":329,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:46.599+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn328","msg":"Connection ended","attr":{"remote":"127.0.0.1:35464","uuid":"952ebc4e-5ed5-4908-b0f7-a4c18ff694ae","connectionId":328,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:00:55.380+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768636855,"ts_usec":380596,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 308, snapshot max: 308 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:01:10","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '3ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 27.065 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:01:10"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"30ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:01:10","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:17.695+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:42608","uuid":"0ead1801-22b8-4a0b-a8dc-7683ee5e6464","connectionId":332,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:17.748+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn332","msg":"client metadata","attr":{"remote":"127.0.0.1:42608","client":"conn332","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.375+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:43068","uuid":"f67a988d-4c0e-4998-9dfe-cf1a16041e78","connectionId":333,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.376+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:43084","uuid":"e555c48d-55af-40f9-8186-71a4f585bb84","connectionId":334,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.391+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn333","msg":"client metadata","attr":{"remote":"127.0.0.1:43068","client":"conn333","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.396+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn334","msg":"client metadata","attr":{"remote":"127.0.0.1:43084","client":"conn334","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.412+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:43098","uuid":"f83c62ca-59af-45fb-a956-36c8f8147eed","connectionId":335,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.431+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:43102","uuid":"82ef1634-6c94-4d1f-a7ed-67244d406f91","connectionId":336,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.433+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn335","msg":"client metadata","attr":{"remote":"127.0.0.1:43098","client":"conn335","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.448+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn336","msg":"client metadata","attr":{"remote":"127.0.0.1:43102","client":"conn336","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.525+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn336","msg":"Connection ended","attr":{"remote":"127.0.0.1:43102","uuid":"82ef1634-6c94-4d1f-a7ed-67244d406f91","connectionId":336,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.525+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn335","msg":"Connection ended","attr":{"remote":"127.0.0.1:43098","uuid":"f83c62ca-59af-45fb-a956-36c8f8147eed","connectionId":335,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.525+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn334","msg":"Connection ended","attr":{"remote":"127.0.0.1:43084","uuid":"e555c48d-55af-40f9-8186-71a4f585bb84","connectionId":334,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.525+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn333","msg":"Connection ended","attr":{"remote":"127.0.0.1:43068","uuid":"f67a988d-4c0e-4998-9dfe-cf1a16041e78","connectionId":333,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.526+00:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn332","msg":"Interrupted operation as its client disconnected","attr":{"opId":25028}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:18.528+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn332","msg":"Connection ended","attr":{"remote":"127.0.0.1:42608","uuid":"0ead1801-22b8-4a0b-a8dc-7683ee5e6464","connectionId":332,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:01:40","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '1ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 5.672 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:01:40"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"7ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:01:40","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.740+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38462","uuid":"dd232915-8c12-4b33-89a0-e86c9bcc39c2","connectionId":337,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.748+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn337","msg":"client metadata","attr":{"remote":"127.0.0.1:38462","client":"conn337","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.893+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38472","uuid":"3b10ebdd-68dd-4435-a95e-74916b053633","connectionId":338,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.894+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38488","uuid":"fe7b5d8e-8227-47c7-9de6-17b11b88ffb0","connectionId":339,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.898+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn338","msg":"client metadata","attr":{"remote":"127.0.0.1:38472","client":"conn338","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.900+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn339","msg":"client metadata","attr":{"remote":"127.0.0.1:38488","client":"conn339","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.906+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38500","uuid":"e1180b37-a8b7-4622-9529-dcd8206fa3f4","connectionId":340,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.913+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38516","uuid":"91f91edd-a330-49fc-85c8-c3c760e82b07","connectionId":341,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.915+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn340","msg":"client metadata","attr":{"remote":"127.0.0.1:38500","client":"conn340","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.921+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn341","msg":"client metadata","attr":{"remote":"127.0.0.1:38516","client":"conn341","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.982+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn341","msg":"Connection ended","attr":{"remote":"127.0.0.1:38516","uuid":"91f91edd-a330-49fc-85c8-c3c760e82b07","connectionId":341,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.983+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn339","msg":"Connection ended","attr":{"remote":"127.0.0.1:38488","uuid":"fe7b5d8e-8227-47c7-9de6-17b11b88ffb0","connectionId":339,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.983+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn338","msg":"Connection ended","attr":{"remote":"127.0.0.1:38472","uuid":"3b10ebdd-68dd-4435-a95e-74916b053633","connectionId":338,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.983+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn337","msg":"Connection ended","attr":{"remote":"127.0.0.1:38462","uuid":"dd232915-8c12-4b33-89a0-e86c9bcc39c2","connectionId":337,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:48.982+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn340","msg":"Connection ended","attr":{"remote":"127.0.0.1:38500","uuid":"e1180b37-a8b7-4622-9529-dcd8206fa3f4","connectionId":340,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:01:55.419+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768636915,"ts_usec":418980,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 310, snapshot max: 310 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:02:09","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '1ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 3.945 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:02:09"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"6ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:02:09","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.273+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40930","uuid":"3aec8139-471f-438a-b26e-1e018330f494","connectionId":342,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.282+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn342","msg":"client metadata","attr":{"remote":"127.0.0.1:40930","client":"conn342","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.434+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40946","uuid":"338ab5cb-807f-42a3-b5ce-0fabe44600c7","connectionId":343,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.434+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40960","uuid":"d115c309-8b47-490e-b29a-089f35eb333d","connectionId":344,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.441+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn343","msg":"client metadata","attr":{"remote":"127.0.0.1:40946","client":"conn343","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.444+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn344","msg":"client metadata","attr":{"remote":"127.0.0.1:40960","client":"conn344","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.450+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40964","uuid":"7e324222-f5de-44ce-a126-162e96f516d2","connectionId":345,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.459+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40976","uuid":"49acb43e-acdb-4b70-9220-6aa37b258601","connectionId":346,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.461+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn345","msg":"client metadata","attr":{"remote":"127.0.0.1:40964","client":"conn345","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.471+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn346","msg":"client metadata","attr":{"remote":"127.0.0.1:40976","client":"conn346","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.555+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn346","msg":"Connection ended","attr":{"remote":"127.0.0.1:40976","uuid":"49acb43e-acdb-4b70-9220-6aa37b258601","connectionId":346,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.558+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn345","msg":"Connection ended","attr":{"remote":"127.0.0.1:40964","uuid":"7e324222-f5de-44ce-a126-162e96f516d2","connectionId":345,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.559+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn343","msg":"Connection ended","attr":{"remote":"127.0.0.1:40946","uuid":"338ab5cb-807f-42a3-b5ce-0fabe44600c7","connectionId":343,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.559+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn342","msg":"Connection ended","attr":{"remote":"127.0.0.1:40930","uuid":"3aec8139-471f-438a-b26e-1e018330f494","connectionId":342,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:19.560+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn344","msg":"Connection ended","attr":{"remote":"127.0.0.1:40960","uuid":"d115c309-8b47-490e-b29a-089f35eb333d","connectionId":344,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:02:39","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '3ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 9.083 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:02:39"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"20ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:02:39","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:49.797+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40278","uuid":"b4c1a312-d755-43dc-be5a-0405348620b0","connectionId":347,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:49.804+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn347","msg":"client metadata","attr":{"remote":"127.0.0.1:40278","client":"conn347","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.021+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40288","uuid":"f1ff7bb9-c7ff-43ee-ac05-bc6613bb20b9","connectionId":348,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.022+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40292","uuid":"cc6bf63d-9589-49ee-aed8-33dcd4d2da9d","connectionId":349,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.031+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn348","msg":"client metadata","attr":{"remote":"127.0.0.1:40288","client":"conn348","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.035+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn349","msg":"client metadata","attr":{"remote":"127.0.0.1:40292","client":"conn349","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.053+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40300","uuid":"58fbd52a-0159-4b8e-bc1f-712fa26a7adb","connectionId":350,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.072+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:40314","uuid":"791892b1-e98a-4c75-be62-3c06fae05872","connectionId":351,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.079+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn350","msg":"client metadata","attr":{"remote":"127.0.0.1:40300","client":"conn350","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.092+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn351","msg":"client metadata","attr":{"remote":"127.0.0.1:40314","client":"conn351","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.166+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn349","msg":"Connection ended","attr":{"remote":"127.0.0.1:40292","uuid":"cc6bf63d-9589-49ee-aed8-33dcd4d2da9d","connectionId":349,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.166+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn351","msg":"Connection ended","attr":{"remote":"127.0.0.1:40314","uuid":"791892b1-e98a-4c75-be62-3c06fae05872","connectionId":351,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.166+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn347","msg":"Connection ended","attr":{"remote":"127.0.0.1:40278","uuid":"b4c1a312-d755-43dc-be5a-0405348620b0","connectionId":347,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.166+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn348","msg":"Connection ended","attr":{"remote":"127.0.0.1:40288","uuid":"f1ff7bb9-c7ff-43ee-ac05-bc6613bb20b9","connectionId":348,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:50.166+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn350","msg":"Connection ended","attr":{"remote":"127.0.0.1:40300","uuid":"58fbd52a-0159-4b8e-bc1f-712fa26a7adb","connectionId":350,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:02:55.450+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768636975,"ts_usec":450845,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 312, snapshot max: 312 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:03:09","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '2ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 4.379 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:03:09"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"7ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:03:09","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.325+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41300","uuid":"0b2bfd8a-5e19-41f4-8a43-5dc6d1b37dee","connectionId":352,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.338+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn352","msg":"client metadata","attr":{"remote":"127.0.0.1:41300","client":"conn352","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.549+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41312","uuid":"701951c5-fc2b-4a3e-94d9-3da0297346db","connectionId":353,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.549+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41326","uuid":"8726e429-3139-45e2-b0e2-3fed71644b59","connectionId":354,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.557+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn353","msg":"client metadata","attr":{"remote":"127.0.0.1:41312","client":"conn353","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.560+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn354","msg":"client metadata","attr":{"remote":"127.0.0.1:41326","client":"conn354","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.573+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41334","uuid":"b0de1c1f-765e-4dc7-8328-dd2804a6738e","connectionId":355,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.592+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41348","uuid":"d923ed09-2446-429d-9212-9670d24509cf","connectionId":356,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.594+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn355","msg":"client metadata","attr":{"remote":"127.0.0.1:41334","client":"conn355","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.614+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn356","msg":"client metadata","attr":{"remote":"127.0.0.1:41348","client":"conn356","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.736+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn356","msg":"Connection ended","attr":{"remote":"127.0.0.1:41348","uuid":"d923ed09-2446-429d-9212-9670d24509cf","connectionId":356,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.739+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn355","msg":"Connection ended","attr":{"remote":"127.0.0.1:41334","uuid":"b0de1c1f-765e-4dc7-8328-dd2804a6738e","connectionId":355,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.740+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn354","msg":"Connection ended","attr":{"remote":"127.0.0.1:41326","uuid":"8726e429-3139-45e2-b0e2-3fed71644b59","connectionId":354,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.740+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn352","msg":"Connection ended","attr":{"remote":"127.0.0.1:41300","uuid":"0b2bfd8a-5e19-41f4-8a43-5dc6d1b37dee","connectionId":352,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:20.740+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn353","msg":"Connection ended","attr":{"remote":"127.0.0.1:41312","uuid":"701951c5-fc2b-4a3e-94d9-3da0297346db","connectionId":353,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:03:38","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '2ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 9.083 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:03:38"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"16ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:03:38","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.564+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39180","uuid":"0a310597-254c-44ca-b3ef-103b9711f251","connectionId":357,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.584+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn357","msg":"client metadata","attr":{"remote":"127.0.0.1:39180","client":"conn357","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.853+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39186","uuid":"30be3017-a86e-4d9d-b105-b26ac984bb15","connectionId":358,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.854+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39198","uuid":"8977a94f-0e96-4fdf-b076-96af86126d28","connectionId":359,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.868+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn358","msg":"client metadata","attr":{"remote":"127.0.0.1:39186","client":"conn358","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.870+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn359","msg":"client metadata","attr":{"remote":"127.0.0.1:39198","client":"conn359","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.878+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39210","uuid":"42240670-6e6b-4684-9f43-4890bb63898b","connectionId":360,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.887+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39216","uuid":"6bdb6200-957e-4e7a-8955-a0252fc6e45e","connectionId":361,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.889+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn360","msg":"client metadata","attr":{"remote":"127.0.0.1:39210","client":"conn360","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:51.909+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn361","msg":"client metadata","attr":{"remote":"127.0.0.1:39216","client":"conn361","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:52.013+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn361","msg":"Connection ended","attr":{"remote":"127.0.0.1:39216","uuid":"6bdb6200-957e-4e7a-8955-a0252fc6e45e","connectionId":361,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:52.019+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn360","msg":"Connection ended","attr":{"remote":"127.0.0.1:39210","uuid":"42240670-6e6b-4684-9f43-4890bb63898b","connectionId":360,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:52.021+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn359","msg":"Connection ended","attr":{"remote":"127.0.0.1:39198","uuid":"8977a94f-0e96-4fdf-b076-96af86126d28","connectionId":359,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:52.022+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn358","msg":"Connection ended","attr":{"remote":"127.0.0.1:39186","uuid":"30be3017-a86e-4d9d-b105-b26ac984bb15","connectionId":358,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:52.022+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn357","msg":"Connection ended","attr":{"remote":"127.0.0.1:39180","uuid":"0a310597-254c-44ca-b3ef-103b9711f251","connectionId":357,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:03:55.498+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768637035,"ts_usec":498673,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 350, snapshot max: 350 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:04:08","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '9ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 14.643 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:04:08"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"21ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:04:08","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:22.957+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38906","uuid":"c4fcda8c-c0e4-4e4c-99ef-23040b08fee5","connectionId":362,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:22.966+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn362","msg":"client metadata","attr":{"remote":"127.0.0.1:38906","client":"conn362","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.105+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38914","uuid":"3bce34a3-bee3-46b4-bb1f-4966c54bef41","connectionId":363,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.105+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38924","uuid":"2b3e2845-aee7-428e-ba90-da56ea8c53c2","connectionId":364,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.110+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn363","msg":"client metadata","attr":{"remote":"127.0.0.1:38914","client":"conn363","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.112+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn364","msg":"client metadata","attr":{"remote":"127.0.0.1:38924","client":"conn364","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.118+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38934","uuid":"12072e9b-4588-45a2-9e1b-8d16b1445419","connectionId":365,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.127+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:38942","uuid":"822c7a5c-f91b-44d3-af07-e591c2122249","connectionId":366,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.129+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn365","msg":"client metadata","attr":{"remote":"127.0.0.1:38934","client":"conn365","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.135+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn366","msg":"client metadata","attr":{"remote":"127.0.0.1:38942","client":"conn366","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.192+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn366","msg":"Connection ended","attr":{"remote":"127.0.0.1:38942","uuid":"822c7a5c-f91b-44d3-af07-e591c2122249","connectionId":366,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.193+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn365","msg":"Connection ended","attr":{"remote":"127.0.0.1:38934","uuid":"12072e9b-4588-45a2-9e1b-8d16b1445419","connectionId":365,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.193+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn364","msg":"Connection ended","attr":{"remote":"127.0.0.1:38924","uuid":"2b3e2845-aee7-428e-ba90-da56ea8c53c2","connectionId":364,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.193+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn362","msg":"Connection ended","attr":{"remote":"127.0.0.1:38906","uuid":"c4fcda8c-c0e4-4e4c-99ef-23040b08fee5","connectionId":362,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:23.193+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn363","msg":"Connection ended","attr":{"remote":"127.0.0.1:38914","uuid":"3bce34a3-bee3-46b4-bb1f-4966c54bef41","connectionId":363,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:04:37","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '2ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 4.096 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:04:37"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"6ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:04:37","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.417+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:51700","uuid":"8cb44436-8e83-4b50-9226-5dd2d258305d","connectionId":367,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.427+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn367","msg":"client metadata","attr":{"remote":"127.0.0.1:51700","client":"conn367","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.627+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:51712","uuid":"fdbfa1e1-d7a3-44d7-8d35-4c5e5e019ef5","connectionId":368,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.628+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:51720","uuid":"d0f98f5d-d14e-4439-bd62-0977654c260c","connectionId":369,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.632+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn368","msg":"client metadata","attr":{"remote":"127.0.0.1:51712","client":"conn368","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.635+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn369","msg":"client metadata","attr":{"remote":"127.0.0.1:51720","client":"conn369","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.641+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:51730","uuid":"50e3363b-cd6d-4eb6-ab58-43ed114eb3a3","connectionId":370,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.649+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:51736","uuid":"2cbd1a95-2089-4919-b3c3-aabc2dd75a9b","connectionId":371,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.651+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn370","msg":"client metadata","attr":{"remote":"127.0.0.1:51730","client":"conn370","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.662+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn371","msg":"client metadata","attr":{"remote":"127.0.0.1:51736","client":"conn371","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.718+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn370","msg":"Connection ended","attr":{"remote":"127.0.0.1:51730","uuid":"50e3363b-cd6d-4eb6-ab58-43ed114eb3a3","connectionId":370,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.718+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn368","msg":"Connection ended","attr":{"remote":"127.0.0.1:51712","uuid":"fdbfa1e1-d7a3-44d7-8d35-4c5e5e019ef5","connectionId":368,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.718+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn367","msg":"Connection ended","attr":{"remote":"127.0.0.1:51700","uuid":"8cb44436-8e83-4b50-9226-5dd2d258305d","connectionId":367,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.718+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn371","msg":"Connection ended","attr":{"remote":"127.0.0.1:51736","uuid":"2cbd1a95-2089-4919-b3c3-aabc2dd75a9b","connectionId":371,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:53.718+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn369","msg":"Connection ended","attr":{"remote":"127.0.0.1:51720","uuid":"d0f98f5d-d14e-4439-bd62-0977654c260c","connectionId":369,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:04:55.550+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768637095,"ts_usec":550603,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 353, snapshot max: 353 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:05:06","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '1ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 3.646 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:05:06"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"5ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:05:06","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:23.930+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47550","uuid":"0a6123a6-93f2-4025-9f1a-aa9425f8afda","connectionId":372,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:23.938+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn372","msg":"client metadata","attr":{"remote":"127.0.0.1:47550","client":"conn372","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.073+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47560","uuid":"3677da25-7ff0-4af9-ae31-0670fe312d3f","connectionId":373,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.073+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47568","uuid":"6adb175e-451e-4795-bced-6a0de52495ce","connectionId":374,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.078+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn373","msg":"client metadata","attr":{"remote":"127.0.0.1:47560","client":"conn373","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.080+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn374","msg":"client metadata","attr":{"remote":"127.0.0.1:47568","client":"conn374","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.086+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47576","uuid":"cad3515c-5b26-4cd3-9388-138861e34714","connectionId":375,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.094+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47580","uuid":"a3b45f00-8b98-4f6c-87b1-20e69af0cfd6","connectionId":376,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.096+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn375","msg":"client metadata","attr":{"remote":"127.0.0.1:47576","client":"conn375","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.108+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn376","msg":"client metadata","attr":{"remote":"127.0.0.1:47580","client":"conn376","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.157+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn376","msg":"Connection ended","attr":{"remote":"127.0.0.1:47580","uuid":"a3b45f00-8b98-4f6c-87b1-20e69af0cfd6","connectionId":376,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.157+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn375","msg":"Connection ended","attr":{"remote":"127.0.0.1:47576","uuid":"cad3515c-5b26-4cd3-9388-138861e34714","connectionId":375,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.158+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn373","msg":"Connection ended","attr":{"remote":"127.0.0.1:47560","uuid":"3677da25-7ff0-4af9-ae31-0670fe312d3f","connectionId":373,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.158+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn372","msg":"Connection ended","attr":{"remote":"127.0.0.1:47550","uuid":"0a6123a6-93f2-4025-9f1a-aa9425f8afda","connectionId":372,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:24.158+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn374","msg":"Connection ended","attr":{"remote":"127.0.0.1:47568","uuid":"6adb175e-451e-4795-bced-6a0de52495ce","connectionId":374,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:05:36","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '1ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 2.606 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:05:36"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"5ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:05:36","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.292+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:50666","uuid":"881ab00c-ec47-463c-88ab-ac86b7b12833","connectionId":377,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.300+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn377","msg":"client metadata","attr":{"remote":"127.0.0.1:50666","client":"conn377","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.427+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:50674","uuid":"6e6748ec-0fde-4732-94aa-ef370673e7ab","connectionId":378,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.429+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:50686","uuid":"f5ec4d62-c077-4116-927f-e1d0723ce41c","connectionId":379,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.434+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn378","msg":"client metadata","attr":{"remote":"127.0.0.1:50674","client":"conn378","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.436+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn379","msg":"client metadata","attr":{"remote":"127.0.0.1:50686","client":"conn379","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.446+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:50694","uuid":"f73fd7ae-4410-43c8-b9f5-01ffa365d190","connectionId":380,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.454+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:50704","uuid":"e453b421-49ce-416a-95ae-eabc282fec01","connectionId":381,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.455+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn380","msg":"client metadata","attr":{"remote":"127.0.0.1:50694","client":"conn380","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.467+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn381","msg":"client metadata","attr":{"remote":"127.0.0.1:50704","client":"conn381","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.521+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn381","msg":"Connection ended","attr":{"remote":"127.0.0.1:50704","uuid":"e453b421-49ce-416a-95ae-eabc282fec01","connectionId":381,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.521+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn380","msg":"Connection ended","attr":{"remote":"127.0.0.1:50694","uuid":"f73fd7ae-4410-43c8-b9f5-01ffa365d190","connectionId":380,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.522+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn378","msg":"Connection ended","attr":{"remote":"127.0.0.1:50674","uuid":"6e6748ec-0fde-4732-94aa-ef370673e7ab","connectionId":378,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.521+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn377","msg":"Connection ended","attr":{"remote":"127.0.0.1:50666","uuid":"881ab00c-ec47-463c-88ab-ac86b7b12833","connectionId":377,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:54.521+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn379","msg":"Connection ended","attr":{"remote":"127.0.0.1:50686","uuid":"f5ec4d62-c077-4116-927f-e1d0723ce41c","connectionId":379,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:05:55.601+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768637155,"ts_usec":600963,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 355, snapshot max: 355 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:06:05","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '1ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 2.848 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:06:05"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"4ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:06:05","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:24.900+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41228","uuid":"6ad97814-5d73-430c-a456-c12167379fdf","connectionId":382,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:24.910+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn382","msg":"client metadata","attr":{"remote":"127.0.0.1:41228","client":"conn382","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.056+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41244","uuid":"34211a67-079f-4690-9232-f6729370bdce","connectionId":383,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.056+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41254","uuid":"63455cf9-09cb-4825-8ab6-50593b1d8a1e","connectionId":384,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.061+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn383","msg":"client metadata","attr":{"remote":"127.0.0.1:41244","client":"conn383","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.063+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn384","msg":"client metadata","attr":{"remote":"127.0.0.1:41254","client":"conn384","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.070+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41270","uuid":"6566cd7f-b219-4500-999f-be832630a7a2","connectionId":385,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.078+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:41284","uuid":"3d0ecae9-db0c-41ba-aecc-ae194fab69fd","connectionId":386,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.080+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn385","msg":"client metadata","attr":{"remote":"127.0.0.1:41270","client":"conn385","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.089+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn386","msg":"client metadata","attr":{"remote":"127.0.0.1:41284","client":"conn386","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.140+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn386","msg":"Connection ended","attr":{"remote":"127.0.0.1:41284","uuid":"3d0ecae9-db0c-41ba-aecc-ae194fab69fd","connectionId":386,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.140+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn385","msg":"Connection ended","attr":{"remote":"127.0.0.1:41270","uuid":"6566cd7f-b219-4500-999f-be832630a7a2","connectionId":385,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.141+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn384","msg":"Connection ended","attr":{"remote":"127.0.0.1:41254","uuid":"63455cf9-09cb-4825-8ab6-50593b1d8a1e","connectionId":384,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.141+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn383","msg":"Connection ended","attr":{"remote":"127.0.0.1:41244","uuid":"34211a67-079f-4690-9232-f6729370bdce","connectionId":383,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:25.141+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn382","msg":"Connection ended","attr":{"remote":"127.0.0.1:41228","uuid":"6ad97814-5d73-430c-a456-c12167379fdf","connectionId":382,"connectionCount":6}}
+ayonton-backend   | [32minfo[39m: API Request Started {"ip":"::1","method":"GET","service":"ayonton-backend","timestamp":"2026-01-17 08:06:34","url":"/api/v1/health","userAgent":"Wget"}
+ayonton-backend   | [INFO] HTTP Request: {
+ayonton-backend   |   method: 'GET',
+ayonton-backend   |   url: '/api/v1/health',
+ayonton-backend   |   ip: '::1',
+ayonton-backend   |   duration: '3ms',
+ayonton-backend   |   statusCode: 200
+ayonton-backend   | }
+ayonton-backend   | [32minfo[39m: [0mGET /api/v1/health [32m200[0m 8.854 ms - 148[0m {"service":"ayonton-backend","timestamp":"2026-01-17 08:06:34"}
+ayonton-backend   | [32minfo[39m: API Request Completed {"duration":"11ms","ip":"::1","method":"GET","service":"ayonton-backend","statusCode":200,"timestamp":"2026-01-17 08:06:34","url":"/api/v1/health"}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.270+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39842","uuid":"00418664-9f85-4edd-a0e6-57391a5fe3a9","connectionId":387,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.279+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn387","msg":"client metadata","attr":{"remote":"127.0.0.1:39842","client":"conn387","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.406+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39858","uuid":"7fc9e24f-16a8-468a-a54d-79f710260703","connectionId":388,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.407+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39864","uuid":"106a0b4e-c10b-4029-b616-783308345269","connectionId":389,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.411+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn388","msg":"client metadata","attr":{"remote":"127.0.0.1:39858","client":"conn388","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.414+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn389","msg":"client metadata","attr":{"remote":"127.0.0.1:39864","client":"conn389","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.419+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39880","uuid":"965dde70-6682-4932-ae03-ea554167e17c","connectionId":390,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.428+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:39884","uuid":"1ee9a984-2193-4485-b57a-a1bf47c6e006","connectionId":391,"connectionCount":11}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.429+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn390","msg":"client metadata","attr":{"remote":"127.0.0.1:39880","client":"conn390","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.437+00:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn391","msg":"client metadata","attr":{"remote":"127.0.0.1:39884","client":"conn391","negotiatedCompressors":[],"doc":{"application":{"name":"mongosh 2.5.10"},"driver":{"name":"nodejs|mongosh","version":"6.19.0|2.5.10"},"platform":"Node.js v20.19.6, LE","os":{"name":"linux","architecture":"x64","version":"3.10.0-327.22.2.el7.x86_64","type":"Linux"},"env":{"container":{"runtime":"docker"}}}}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.492+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn390","msg":"Connection ended","attr":{"remote":"127.0.0.1:39880","uuid":"965dde70-6682-4932-ae03-ea554167e17c","connectionId":390,"connectionCount":9}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.492+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn389","msg":"Connection ended","attr":{"remote":"127.0.0.1:39864","uuid":"106a0b4e-c10b-4029-b616-783308345269","connectionId":389,"connectionCount":8}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.492+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn388","msg":"Connection ended","attr":{"remote":"127.0.0.1:39858","uuid":"7fc9e24f-16a8-468a-a54d-79f710260703","connectionId":388,"connectionCount":7}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.492+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn391","msg":"Connection ended","attr":{"remote":"127.0.0.1:39884","uuid":"1ee9a984-2193-4485-b57a-a1bf47c6e006","connectionId":391,"connectionCount":10}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.492+00:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn387","msg":"Connection ended","attr":{"remote":"127.0.0.1:39842","uuid":"00418664-9f85-4edd-a0e6-57391a5fe3a9","connectionId":387,"connectionCount":6}}
+ayonton-mongodb   | {"t":{"$date":"2026-01-17T08:06:55.635+00:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1768637215,"ts_usec":635399,"thread":"1:0x78fba0f05640","session_name":"WT_SESSION.checkpoint","category":"WT_VERB_CHECKPOINT_PROGRESS","category_id":6,"verbose_level":"DEBUG","verbose_level_id":1,"msg":"saving checkpoint snapshot min: 357, snapshot max: 357 snapshot count: 0, oldest timestamp: (0, 0) , meta checkpoint timestamp: (0, 0) base write gen: 1"}}}
+[Kayonton-frontend exited with code 0 (restarting)
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container ayonton-frontend Stopping 
+ Container ayonton-frontend Stopped 
+ Container ayonton-backend Stopping 
+ Container ayonton-backend Stopped 
+ Container ayonton-redis Stopping 
+ Container ayonton-mongodb Stopping 
+ Container ayonton-redis Stopped 
+ Container ayonton-mongodb Stopped 
+
